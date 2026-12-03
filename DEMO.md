@@ -6,15 +6,16 @@ results are those of the evaluators, not a claim of conformance.
 [scripts/demo.sh](scripts/demo.sh) runs every step from a clean directory,
 and the [demo workflow](.github/workflows/demo.yml) runs it on a clean
 GitHub runner. Use a recent green run of that workflow as the fallback.
-The script uses the kit and the plugin from this organization at
-v0.1.0-alpha.1 and the sample project selfcert-example. Each is a
-variable:
+The script uses the kit and the plugin from this organization, the
+plugin at v0.1.0-alpha.2, and the sample project selfcert-example. Each
+is a variable:
 
 ```bash
 EXAMPLE_REPO=TakashiNinjouji/selfcert-example \
 KIT_REPO=self-assessment-automation/kit \
+KIT_REF=main \
 PVTR_MODULE=github.com/self-assessment-automation/pvtr-selfassess \
-PVTR_REF=v0.1.0-alpha.1 \
+PVTR_REF=v0.1.0-alpha.2 \
 scripts/demo.sh
 ```
 
@@ -105,18 +106,18 @@ gemara-checklist-evaluation.json: OC-5230-01 Passed
 ## 6. Evaluate the same project with the Privateer plugin
 
 ```bash
-go install github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@v0.1.0-alpha.1
+go install github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@v0.1.0-alpha.2
 pvtr-selfassess evaluate --root . --out output/pvtr-checklist-evaluation.json
 python3 kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
 python3 "$LAB/scripts/show_trace.py" OC-5230-01 output/pvtr-checklist-evaluation.json
 ```
 
-Expected: `69 of 69 items match … ; rules differ for 0 items`. The plugin
-reads only Gemara documents and the two local supplements, and agrees with
-the kit in each result and in the rules that decided it. Its entries name
-the assessment plan and the rules, but not yet the evidence: references to
-the review log entry and the check results are written by the kit's
-evaluator only, and the comparison does not cover them.
+Expected: `69 of 69 items match … ; rules differ for 0 items; evidence
+differs for 0 items`. The plugin reads only Gemara documents and the two
+local supplements, and agrees with the kit in each result, in the rules
+that decided it and in the evidence it names. Its trace reaches the same
+plan and the same review log entry as the kit's. The evidence comparison
+needs kit v0.1.0-alpha.2 or later.
 
 ## 7. Change the reviewed policy
 
