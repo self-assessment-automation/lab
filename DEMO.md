@@ -14,7 +14,7 @@ git fetch origin evidence:refs/remotes/origin/evidence
 
 ## 1. Current result
 
-Open the [README](../README.md#current-results) and the latest
+Open the [README](https://github.com/TakashiNinjouji/selfcert-example/blob/main/README.md#current-results) and the latest
 [CI run on `main`](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml?query=branch%3Amain).
 The evaluation reports 67 of 69 items `Passed`. The two completeness
 affirmations stay `Needs Review` because declaring conformance is left to the
