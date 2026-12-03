@@ -1,6 +1,6 @@
 # Experimental roadmap
 
-Target release: `v0.1.0-poc.1`. Implementation status describes what exists in the repository. Verification status describes what ran and what the result supports. A milestone can contain experimentally verified parts while other acceptance criteria remain open.
+Target release: `v0.1.0-poc.1` of selfcert-example. Implementation status describes what exists in the repositories of the experiment. Verification status describes what ran and what the result supports. A milestone can contain experimentally verified parts while other acceptance criteria remain open.
 
 Acceptance IDs refer to the [PoC criteria](ALPHA-COMPLETION.md). Run and artifact references appear in the [implementation status](IMPLEMENTATION-STATUS.md). Maintainer decisions and the target design are recorded in the [handoff](DESIGN.md).
 

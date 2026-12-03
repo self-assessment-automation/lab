@@ -1,5 +1,11 @@
 # PoC implementation status
 
+The experiment spans four repositories: selfcert-kit for the catalogs,
+evaluator and reusable workflow, selfcert-pvtr for the Privateer plugin,
+selfcert-example for the Rust sample and its signed records, and this
+repository for the research records. Runs, commits and PR numbers below
+belong to selfcert-example unless stated otherwise.
+
 Status through PR #49 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## Current figures

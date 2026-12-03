@@ -29,6 +29,18 @@ Nothing here is a claim of conformance.
 | [GEMARA-FEEDBACK.md](GEMARA-FEEDBACK.md) | Draft feedback to the Gemara project, not yet posted |
 | [DEMO.md](DEMO.md) | Five-minute demonstration |
 | [milestones/](milestones/) | Detailed notes from milestones M2 to M6 |
+| [AGENTS.md](AGENTS.md) | Working rules for the experiment across its repositories |
+
+## Planned move to this organization
+
+After 2026-12-08, the three
+projects are to be recreated in this organization: the kit as `kit`, the
+Privateer plugin as `pvtr-selfassess`, following the Privateer naming
+convention, and the sample as `example`. Their Git history is to be
+pushed to the new repositories, while signed evidence records and
+releases start anew there. The current repositories are then to be
+archived read-only, so that their signed records, CI runs and links stay
+verifiable.
 
 ## Applying Gemara to OpenChain self-certification
 
