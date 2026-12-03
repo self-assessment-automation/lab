@@ -9,7 +9,7 @@ Until 2026-12-03 the kit and the plugin were developed as selfcert-kit
 and selfcert-pvtr; sections written before the move use those names and
 link to their runs and PRs.
 
-Status through selfcert-example PR #61 and kit PR #2 on 2026-12-04 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through selfcert-example PR #62 on 2026-12-04 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## Current figures
 
@@ -23,11 +23,11 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/checklist.json) |
 | Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
 | Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](https://github.com/TakashiNinjouji/selfcert-example/blob/main/scripts/decision.py) |
-| Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f`. Since `e17fb3a`, eleven files: the evaluation, readiness and CDXA, the Gemara Policy, the technical-check catalog and log, the project-check log, the review log, the plugin's log and the two comparison reports | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) · [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463) |
-| Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01, and had not run again by 2026-12-04 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
+| Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f`. Since `e17fb3a`, eleven files: the evaluation, readiness and CDXA, the Gemara Policy, the technical-check catalog and log, the project-check log, the review log, the plugin's log and the two comparison reports | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) · [Main run 47207310106](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47207310106) |
+| Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 and has not run since. Latest from a manual run on `1d46a48` at 2026-12-03T20:34:34Z, with all eight technical checks passed | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) · [Manual run 47196894693](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47196894693) |
 | Gemara documents | Inputs of the evaluators: guidance and checklist catalogs (L1, L2), the Policy (L3), and the review, technical-check and project-check Evaluation Logs (L5). Outputs: the checklist Evaluation Log, with each entry linked to its plan, rules and evidence, and the Enforcement Log (L6). Also written and validated: SBOM quality catalog and log, capabilities, threats and audit logs | [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463) |
-| Python tests | 139 passed in the sample, 26 in the kit | [Main run 47186745573](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47186745573) |
-| Privateer plugin | pvtr-selfassess v0.1.0-alpha.1 matched all 69 results and the rules run for each, on the sample, the kit example and three synthetic scenarios with 7 `Failed` and 4 `Unknown` items | [Main run 47186745573](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47186745573) |
+| Python tests | 139 passed in the sample, 27 in the kit | [Main run 47186745573](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47186745573) |
+| Privateer plugin | pvtr-selfassess v0.1.0-alpha.2 matched all 69 results, the rules run for each and the evidence each names, on the sample, the kit example and three synthetic scenarios with 7 `Failed` and 4 `Unknown` items | [Main run 47207310106](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47207310106) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md)
 
@@ -269,9 +269,29 @@ Kit PR #2 corrected the README quick start, which still used the
 `selfcert-kit/` directory and failed after cloning the new repository.
 The quick start was run as written in a clean directory.
 
-selfcert-kit and selfcert-pvtr stay active until after 2026-12-08 and are
-then archived. Whether the sample moves to the organization is decided
-after that date.
+selfcert-kit and selfcert-pvtr received a notice pointing here and were
+archived read-only on 2026-12-04. The sample is to be recreated in the
+organization after 2026-12-08, with signed records starting anew.
+
+## Evidence references in both evaluators (M4)
+
+The kit's checklist Evaluation Log already named, for each entry, the
+records its result rests on. pvtr-selfassess v0.1.0-alpha.2 writes the
+same references: the review log entry the answer was read from, the
+result of each technical check in the item's plan, and the project-check
+entry when that rule ran. Kit v0.1.0-alpha.2 compares them, without the
+collection time, as well as results and rules. Through PR #62 the sample
+uses both releases. On `main` at `2df3da7`, the two evaluators agreed on
+all 69 items in results, rules and evidence, on the sample, the kit
+example and the three synthetic scenarios; eleven files were signed, the
+record was appended, and a local digest check of the stored copies
+passed. The stored plugin log names the maintainer's review log for
+OC-5230-01. The sample's review-bound files and records are unchanged.
+[Main run 47207310106](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47207310106)
+
+With the plugin at v0.1.0-alpha.2, the demonstration's trace of
+OC-5230-01 reaches the same plan and review log entry from either log.
+[Demo run 47208165344](https://github.com/self-assessment-automation/lab/actions/runs/47208165344)
 
 ## Check results as Gemara logs (M4)
 
