@@ -1,0 +1,47 @@
+name: demo
+# Run the demonstration in DEMO.md end to end on a clean runner, against the
+# current repositories or their successors.
+on:
+  workflow_dispatch:
+    inputs:
+      example_repo:
+        description: Sample project repository
+        default: TakashiNinjouji/selfcert-example
+      kit_repo:
+        description: Kit repository
+        default: self-assessment-automation/kit
+      pvtr_module:
+        description: Go module of the plugin
+        default: github.com/self-assessment-automation/pvtr-selfassess
+      pvtr_ref:
+        description: Plugin version, branch or commit
+        default: v0.1.0-alpha.1
+  push:
+    paths: [DEMO.md, scripts/demo.sh, .github/workflows/demo.yml]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Run the demonstration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXAMPLE_REPO: ${{ inputs.example_repo || 'TakashiNinjouji/selfcert-example' }}
+          KIT_REPO: ${{ inputs.kit_repo || 'self-assessment-automation/kit' }}
+          PVTR_MODULE: ${{ inputs.pvtr_module || 'github.com/self-assessment-automation/pvtr-selfassess' }}
+          PVTR_REF: ${{ inputs.pvtr_ref || 'v0.1.0-alpha.1' }}
+        run: scripts/demo.sh 2>&1 | tee demo.log
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: grep -E '^== |items match|Digests match|Signatures|detected|NOT_READY' demo.log >> "$GITHUB_STEP_SUMMARY" || true
