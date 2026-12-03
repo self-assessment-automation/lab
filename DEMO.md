@@ -113,7 +113,10 @@ python3 "$LAB/scripts/show_trace.py" OC-5230-01 output/pvtr-checklist-evaluation
 
 Expected: `69 of 69 items match … ; rules differ for 0 items`. The plugin
 reads only Gemara documents and the two local supplements, and agrees with
-the kit in each result and in the rules that decided it.
+the kit in each result and in the rules that decided it. Its entries name
+the assessment plan and the rules, but not yet the evidence: references to
+the review log entry and the check results are written by the kit's
+evaluator only, and the comparison does not cover them.
 
 ## 7. Change the reviewed policy
 
