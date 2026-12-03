@@ -9,13 +9,13 @@ on:
         default: TakashiNinjouji/selfcert-example
       kit_repo:
         description: Kit repository
-        default: TakashiNinjouji/selfcert-kit
+        default: self-assessment-automation/kit
       pvtr_module:
         description: Go module of the plugin
-        default: github.com/TakashiNinjouji/selfcert-pvtr
+        default: github.com/self-assessment-automation/pvtr-selfassess
       pvtr_ref:
         description: Plugin version, branch or commit
-        default: main
+        default: v0.1.0-alpha.1
   push:
     paths: [DEMO.md, scripts/demo.sh, .github/workflows/demo.yml]
 permissions:
@@ -38,9 +38,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXAMPLE_REPO: ${{ inputs.example_repo || 'TakashiNinjouji/selfcert-example' }}
-          KIT_REPO: ${{ inputs.kit_repo || 'TakashiNinjouji/selfcert-kit' }}
-          PVTR_MODULE: ${{ inputs.pvtr_module || 'github.com/TakashiNinjouji/selfcert-pvtr' }}
-          PVTR_REF: ${{ inputs.pvtr_ref || 'main' }}
+          KIT_REPO: ${{ inputs.kit_repo || 'self-assessment-automation/kit' }}
+          PVTR_MODULE: ${{ inputs.pvtr_module || 'github.com/self-assessment-automation/pvtr-selfassess' }}
+          PVTR_REF: ${{ inputs.pvtr_ref || 'v0.1.0-alpha.1' }}
         run: scripts/demo.sh 2>&1 | tee demo.log
       - name: Summary
         if: ${{ !cancelled() }}

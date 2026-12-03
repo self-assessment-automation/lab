@@ -8,8 +8,8 @@ the sample project live in their own repositories.
 
 | Repository | Role |
 | --- | --- |
-| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Checklist catalogs, evaluator, templates and the reusable workflow |
-| [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | Privateer plugin that evaluates from Gemara documents |
+| [kit](https://github.com/self-assessment-automation/kit) | Checklist catalogs, evaluator, templates and the reusable workflow |
+| [pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess) | Privateer plugin that evaluates from Gemara documents |
 | [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example) | Rust sample project that uses the kit, with its records and signed evidence |
 | lab | These research records |
 
@@ -22,7 +22,7 @@ the signed results of both.
 
 ```mermaid
 flowchart TB
-  subgraph KIT["selfcert-kit"]
+  subgraph KIT["kit"]
     L1["L1 Guidance Catalog: 69 questions"] --> L2["L2 Control Catalog"]
     PY["Python evaluator"]
   end
@@ -33,7 +33,7 @@ flowchart TB
     L5K["L5 checklist log"]
     L6["L6 Enforcement Log"]
   end
-  subgraph PV["selfcert-pvtr"]
+  subgraph PV["pvtr-selfassess"]
     PL["Privateer plugin"] --> L5P["L5 checklist log"]
   end
   L2 --> PY
@@ -47,8 +47,8 @@ flowchart TB
 
 | Repository | Holds | Does not hold |
 | --- | --- | --- |
-| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Catalogs, evaluator, templates, reusable workflow, its design notes and the list of local supplements to Gemara | Research records or anything specific to one project |
-| [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | The Privateer plugin, its use, the feasibility spike and its own self-assessment | A second description of the kit |
+| [kit](https://github.com/self-assessment-automation/kit) | Catalogs, evaluator, templates, reusable workflow, its design notes and the list of local supplements to Gemara | Research records or anything specific to one project |
+| [pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess) | The Privateer plugin, its use, the feasibility spike and its own self-assessment | A second description of the kit |
 | [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example) | The Rust sample, its policy, records and signed evidence, and the steps to verify them | Research records or the kit's design |
 | lab | Plans, verified progress, findings, acceptance criteria, design, feedback drafts, the demonstration and the working rules | Code or a project's own records |
 
@@ -73,22 +73,22 @@ Nothing here is a claim of conformance.
 | [milestones/](milestones/) | Detailed notes from milestones M2 to M6 |
 | [AGENTS.md](AGENTS.md) | Working rules for the experiment across its repositories |
 
-## Planned move to this organization
+## Move to this organization
 
-After 2026-12-08, the three
-projects are to be recreated in this organization: the kit as `kit`, the
-Privateer plugin as `pvtr-selfassess`, following the Privateer naming
-convention, and the sample as `example`. Their Git history is to be
-pushed to the new repositories, while signed evidence records and
-releases start anew there. The current repositories are then to be
-archived read-only, so that their signed records, CI runs and links stay
-verifiable.
+On 2026-12-03 the kit and the Privateer plugin were recreated here with
+their Git history as `kit` and `pvtr-selfassess`, following the Privateer
+naming convention, and tagged v0.1.0-alpha.1. The sample project uses
+both. Their earlier repositories, selfcert-kit and selfcert-pvtr, stay
+active until after 2026-12-08 and are then archived read-only, so that
+their CI runs and links stay verifiable. Whether the sample moves here as
+`example`, with signed evidence records starting anew, is decided after
+2026-12-08.
 
 ## Applying Gemara to OpenChain self-certification
 
 ### How Gemara is used
 
-Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/README.md#gemara-exports) The sample project adds three uses of stable schemas: a Control Catalog and Evaluation Log for the selected SBOM quality rules, and Capability and Threat Catalogs generated from the [threat review](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/THREATS.md), linked from the technical controls. The verifier can write its result as an Audit Log (L7), an experimental schema. [Verification](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/SOURCES.md) · [Review procedure](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/PROCEDURES.md)
+Each official checklist question corresponds to one local entry, and each entry becomes a control in a Gemara v1.6.0 Control Catalog with one assessment requirement. The six technical checks form a separate catalog. On every run, CI writes Gemara Evaluation Logs for both catalogs, and CUE validates them against the pinned Gemara schemas. The kit also generates a Guidance Catalog (L1) for the 69 questions and, on every run, the project's Policy (L3) and an Enforcement Log (L6) for the release and declaration gates. These three schemas are experimental in v1.6.0, so the documents are reference exports that the evaluation does not read. [Gemara exports](https://github.com/self-assessment-automation/kit/blob/main/README.md#gemara-exports) The sample project adds three uses of stable schemas: a Control Catalog and Evaluation Log for the selected SBOM quality rules, and Capability and Threat Catalogs generated from the [threat review](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/THREATS.md), linked from the technical controls. The verifier can write its result as an Audit Log (L7), an experimental schema. [Verification](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md) The local IDs, such as `OC-5230-21`, give ordinal positions in the 34-item and 35-item checklists. They are not clause numbers. The original questions remain authoritative. [Gemara v1.6.0](https://github.com/gemaraproj/gemara/tree/v1.6.0) · [Checklist sources](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/SOURCES.md) · [Review procedure](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/PROCEDURES.md)
 
 The diagram traces one entry that combines technical checks with a human review.
 
@@ -141,7 +141,7 @@ An entry is `Failed` when the review answer is `no` or a linked technical check 
 - A locked x86-64 GNU build and a CI job that keeps failure diagnostics. [M1 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46753670909)
 - SPDX 3.0.1 source and build SBOMs that pass official-model SHACL validation and consistency checks against Cargo and ELF evidence. [M2 main run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46761827360)
 - Gemara catalogs and evaluation logs that pass CUE validation, plus review-record checks for age and digests
-- A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](https://github.com/TakashiNinjouji/selfcert-kit)
+- A reusable kit that evaluates any project's maintainer reviews into a Gemara Evaluation Log, with templates and an `init` script. [Kit](https://github.com/self-assessment-automation/kit)
 - Maintainer reviews for 67 of the 69 items, each bound to the digests of the reviewed files, with the merge gate and the supply records in operation
 - Append-only supply and monitoring records on the `evidence` branch, and a signed evaluation of every push to `main`. [Signed run](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46967205980)
 - A CycloneDX 1.7 attestation export of all 69 items, validated against the pinned schema

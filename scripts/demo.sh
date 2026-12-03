@@ -5,14 +5,14 @@
 #   scripts/demo.sh                 # all steps
 #   WORK=/tmp/demo scripts/demo.sh  # keep the working directory
 #
-# The repositories are variables, so the same steps run against the
-# current repositories or their successors in the organization.
+# The repositories are variables. The defaults are the kit and the plugin
+# in self-assessment-automation at v0.1.0-alpha.1.
 set -euo pipefail
 
 : "${EXAMPLE_REPO:=TakashiNinjouji/selfcert-example}"
-: "${KIT_REPO:=TakashiNinjouji/selfcert-kit}"
-: "${PVTR_MODULE:=github.com/TakashiNinjouji/selfcert-pvtr}"
-: "${PVTR_REF:=main}"
+: "${KIT_REPO:=self-assessment-automation/kit}"
+: "${PVTR_MODULE:=github.com/self-assessment-automation/pvtr-selfassess}"
+: "${PVTR_REF:=v0.1.0-alpha.1}"
 : "${WORK:=$(mktemp -d)}"
 : "${SKIP_SIGNATURES:=}"   # set to 1 to check digests only, without gh
 : "${SKIP_PLUGIN:=}"       # set to 1 where Go modules cannot be downloaded
