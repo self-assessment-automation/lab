@@ -1,0 +1,6 @@
+version = 1
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 self-assessment-automation contributors"
+SPDX-License-Identifier = "Apache-2.0"

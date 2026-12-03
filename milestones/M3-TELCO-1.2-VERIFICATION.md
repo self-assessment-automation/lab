@@ -11,7 +11,7 @@ and **O** operating evidence. Inspect the two graphs independently and bind
 each finding to the SBOM digest and release scope. Current observations come
 from the exporter, local CI-compatible evidence and the merged M2 work.
 The delivery and operations rows require additional evidence.
-[M2 implementation status](IMPLEMENTATION-STATUS.md#m2-build-and-sbom-evidence)
+[M2 implementation status](../IMPLEMENTATION-STATUS.md#m2-build-and-sbom-evidence)
 
 | Published guide locator | Applicable subject and rationale | Existing evidence | Gap and proposed verification |
 | --- | --- | --- | --- |
@@ -48,4 +48,4 @@ negative fixtures. Compare the output against the exact generated SBOMs.
 Assess signature and delivery separately against real artifacts and records.
 Record the input digest, reference revision, applicability rationale and
 failing requirement for each result. Leave gaps and unreviewed subjects
-explicit. [Implementation status](IMPLEMENTATION-STATUS.md)
+explicit. [Implementation status](../IMPLEMENTATION-STATUS.md)

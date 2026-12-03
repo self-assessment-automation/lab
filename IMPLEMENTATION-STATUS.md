@@ -11,16 +11,16 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Checklist items `Passed` | 67 of 69: 33 of 34 for ISO/IEC 5230, 34 of 35 for ISO/IEC 18974 | [Run 47012383073](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47012383073) |
 | Items `Needs Review` | OC-5230-33 and OC-18974-34, the completeness affirmations; reported as `Unknown` before the Gemara inputs change | [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278) |
 | Items `Failed` | 0 | Same run |
-| Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](../compliance/checklist.json) |
+| Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/checklist.json) |
 | Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
-| Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](../scripts/decision.py) |
+| Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](https://github.com/TakashiNinjouji/selfcert-example/blob/main/scripts/decision.py) |
 | Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
 | Python tests | 137 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
 | Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and the kit example, and in three synthetic scenarios with `Failed` and `Unknown` items | [Branch run 47061155962](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47061155962) |
 
-Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](VERIFY-EVIDENCE.md)
+Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md)
 
 ## PoC prerelease version
 
@@ -79,7 +79,7 @@ choose durable storage for supply records and confirm how failed checks
 will keep a PR unmerged or a release unpublished. GitHub currently
 requires a passing `evaluate` check for merges. Durable per-supply
 records and automatic stops based on available resources are pending.
-[Procedures](../compliance/PROCEDURES.md) · [Settings observations](FINDINGS.md#two-tier-supply-policy)
+[Procedures](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/PROCEDURES.md) · [Settings observations](FINDINGS.md#two-tier-supply-policy)
 
 Local validation on the policy draft passed 57 Python tests
 (`python -m unittest discover -s tests -v`), standalone `reuse lint`,
@@ -281,7 +281,7 @@ review rationales, logins, paths, digests and results. On `e40e896` they
 totalled about 300 KB, or about 24 KB compressed, per record.
 `scripts/verify_evidence.py` checks the copies against the record and the
 signatures with `gh attestation verify`.
-[Verification steps](VERIFY-EVIDENCE.md)
+[Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md)
 
 In a manually dispatched run on `699d983`, `evaluate` and `kit-example`
 passed, and `attest`, `ledger` and `draft` were skipped as the branch is
@@ -349,7 +349,7 @@ declaration can pass it with one review. Gaps between earlier reviews are
 no longer checked. All 97 local Python tests passed. Both items remain
 `Unknown` because `compliance/records/conformance.json` has no completed
 review and both answers are `pending`.
-[Review date rule](M4-REVIEW-DATES.md#one-rule-for-both-questions)
+[Review date rule](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/docs/REVIEW-DATES.md#one-rule-for-both-questions)
 
 ## CI tool cache (M1)
 
@@ -439,7 +439,7 @@ inputs were rejected. The CDXA generated from the CI files passed
 `python scripts/export_cdxa.py --check` with the pinned 1.7 schema.
 All 53 Python tests passed on this baseline. Signature, workflow
 identity and delegation remain unverified.
-[CI replay procedure and observations](M7-CI-Q17-REPLAY.md)
+[CI replay procedure and observations](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/M7-CI-Q17-REPLAY.md)
 
 No schedule run or published release was listed at verification time.
 A local `python scripts/monitor_release.py` returned `NO_TARGET`.
@@ -474,7 +474,7 @@ and `libgcc_s.so.1`. The local distribution inventory collected documentation
 for five Cargo dependencies and zero Rust toolchain notices. The installed
 toolchain provides `COPYRIGHT-library.html`, which the `LICENSE*` collection
 pattern misses. The native and static inputs, actual third-party obligations
-and a reviewed candidate archive remain open. [Binary review procedure](BINARY-RELEASE.md)
+and a reviewed candidate archive remain open. [Binary review procedure](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/BINARY-RELEASE.md)
 
 In the follow-up based on `1037754`, local collection captured two installed
 Rust notices, including `COPYRIGHT-library.html`, and the diagnostic map
@@ -483,12 +483,12 @@ startup objects. The diagnostic and normal x86-64 GNU executables matched
 byte for byte. The 21 Python tests, six technical checks, both SBOM SHACL
 and consistency checks, and four Gemara validations passed. Complete static
 composition, license selection and actual candidate review remain open.
-[M2 distribution evidence](M2-DISTRIBUTION-EVIDENCE.md)
+[M2 distribution evidence](milestones/M2-DISTRIBUTION-EVIDENCE.md)
 
 The maintainer worksheet maps the collected Cargo, toolchain and native
 evidence to candidate license and notice materials. Component decisions,
 unresolved inputs and final candidate review remain pending.
-[M2 distribution review worksheet](M2-DISTRIBUTION-REVIEW.md)
+[M2 distribution review worksheet](milestones/M2-DISTRIBUTION-REVIEW.md)
 
 Local M2 worksheet follow-up on the `ef4ef78` baseline verified the retained
 executable and diagnostic report digests, rechecked 16 inventory file digests
@@ -497,7 +497,7 @@ list. A fresh release build matched the retained binary on SHA-256 and SHA-512.
 The package command stopped at the pending binary obligations review. Review
 of exact native and Rust source attribution, possible incorporated Cargo
 code and the actual archive contents remains open.
-[Distribution review readiness](M2-DISTRIBUTION-REVIEW.md#evidence-recheck-and-review-readiness)
+[Distribution review readiness](milestones/M2-DISTRIBUTION-REVIEW.md#evidence-recheck-and-review-readiness)
 
 A clean `0aef363` diagnostic and normal build matched on SHA-256 and SHA-512.
 The link map, Rust lockfile and archive member evidence distinguish the
@@ -507,14 +507,14 @@ the observed glibc and GCC startup objects. The original evidence run
 passed 21 tests. On `35cb409`, 25 Python tests passed and
 `python scripts/distribution.py package` again stopped at pending review
 (`output/package-gate.log`).
-[Static input provenance](M2-STATIC-PROVENANCE.md)
+[Static input provenance](milestones/M2-STATIC-PROVENANCE.md)
 
 The `e8463c7` distribution worksheet names candidate materials for each
 unresolved static input and links them to the observed build. The 38
 Python tests passed and `python scripts/distribution.py package` stopped
 at the pending review (`output/package-gate.log`). Exact delivery scope,
 license selections and approval remain pending.
-[Proposed materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
+[Proposed materials](milestones/M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
 
 The attached CI inventory from `ff1eb68` matched the saved local
 inventory at SHA-256
@@ -527,7 +527,7 @@ binary. For the CI build, resolve the exact retained native sections
 and unresolved Cargo implementation code, reconcile the toolchain notice
 version, and verify the final delivery inventory before recording a
 license selection or approval. The binary review is `pending`.
-[M2 candidate materials](M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
+[M2 candidate materials](milestones/M2-DISTRIBUTION-REVIEW.md#proposed-materials-for-maintainer-review)
 
 On `a5635f5` with the CI link evidence change, the local locked normal
 and diagnostic builds matched on both hashes and all bytes. Run
@@ -537,16 +537,16 @@ The 57 Python tests, six technical checks and workflow lint passed.
 Baseline GitHub push run `46835196980` succeeded. The added step needs
 a signed PR run before its CI observations can be used. The review
 still needs CI-bound input attribution and exact distribution terms.
-[Link summary procedure](M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
+[Link summary procedure](milestones/M2-DISTRIBUTION-EVIDENCE.md#link-evidence-for-the-ci-build)
 
 ## M3 through M8
 
 | Area | Checked or implemented | Open |
 | --- | --- | --- |
 | M3 SBOM quality | Source and build consistency reports ran in CI. Published Telco 1.2 is selected. The CISA 2026 v2.1 and BSI TR-03183-2 v2.1.0 PDFs and all three verification tables are pinned for review. All profile results are `UNKNOWN`. | Profile validators, operational and delivery evidence, SBOM signature verification, Gemara quality records, OPA gating and replay. |
-| M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Crosswalk verified 34 and 35 unique section/ordinal/ID matches. Six checklist tests passed. Correspondence: 39 matches, 19 gaps and 11 scope decisions. The two completed review date checks both returned `UNKNOWN` for the empty history. On `35cb409`, 31 local Python tests, six technical checks and checklist CUE validation passed. Replay with `python scripts/assess_checklist.py --as-of 2026-12-02` and inspect `output/readiness.json`. Remaining rules, operational evidence and all 69 human reviews are pending. [Date checks](M4-REVIEW-DATES.md) · [Checklist crosswalk](M4-CHECKLIST-CROSSWALK.md) |
+| M4 Assessment | 69 mapped entries, schema-validated Gemara catalogs and logs, and review-record validation including age and digests. F01–F06 are recorded first-party assertions. | Crosswalk verified 34 and 35 unique section/ordinal/ID matches. Six checklist tests passed. Correspondence: 39 matches, 19 gaps and 11 scope decisions. The two completed review date checks both returned `UNKNOWN` for the empty history. On `35cb409`, 31 local Python tests, six technical checks and checklist CUE validation passed. Replay with `python scripts/assess_checklist.py --as-of 2026-12-02` and inspect `output/readiness.json`. Remaining rules, operational evidence and all 69 human reviews are pending. [Date checks](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/docs/REVIEW-DATES.md) · [Checklist crosswalk](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/docs/CHECKLIST-CROSSWALK.md) |
 | M5 Security and enforcement | RustSec scan on the checked-out revision, configured six-hour schedule, deadline simulation with synthetic events, and a blocker report. | Released-revision monitoring, actual incident and vulnerability tracking, exception records and corrective-action evidence. |
-| M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](M6-CDXA-Q17.md) On `9ae4114`, CI exported and validated all 69 items for the sample and the minimal example. [Kit export](#reusable-kit) | Native mapping of results and answers, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
+| M6 Assurance exports | On `a311cd3`, `python scripts/export_cdxa.py` and `--check` validated the local `output/experimental-q17.cdxa.json` against pinned CycloneDX 1.7 and the Q17 source. All 48 Python tests and six technical checks passed. [Replay steps and mapping](milestones/M6-CDXA-Q17.md) On `9ae4114`, CI exported and validated all 69 items for the sample and the minimal example. [Kit export](#reusable-kit) | Native mapping of results and answers, SPDX 3.1, signed attestations and synthetic private-policy scenario. Release approval and independent verification are still required for M8. |
 | M7 Verification | Local digest manifest and archive verifier, tested locally with fixtures. Each `main` evaluation is signed and verified in CI, first on `6f25d6f`, and a verifier script is provided. [Signed evaluation](#signed-evaluation-of-main-m7) | Independent verification outside CI, signing through the kit workflow from another repository, authenticated standing delegation, signed declaration, independent replay, and trust and recovery cases. |
 | M8 Release | Conditional candidate and draft jobs. | Actual candidate review, manual publication approval and all applicable PoC evidence. |
 
@@ -554,7 +554,7 @@ On `35cb409`, `python scripts/monitor_release.py` reported `NO_TARGET` and
 saved `output/release-monitor.json`. The 31 Python tests and six technical
 checks passed locally. The workflow passed `actionlint`. The scheduled
 path and an actual released-revision scan remain unverified.
-[Release monitor](M5-RELEASE-MONITOR.md)
+[Release monitor](milestones/M5-RELEASE-MONITOR.md)
 
 The Q17 development RustSec binding check passed locally on `e8463c7`
 with `NO_FINDINGS`. The 43 Python tests and all six technical checks
@@ -563,13 +563,13 @@ passed. Run `python scripts/run_checks.py` followed by
 `output/development-audit.json` and `output/readiness.json`. All human
 answers are still `pending`. Published-revision scans and detection coverage
 of supplied software remain open.
-[Q17 evidence check](M4-VULNERABILITY-DETECTION.md)
+[Q17 evidence check](milestones/M4-VULNERABILITY-DETECTION.md)
 
 The Q17 replay on `a311cd3` matched the saved machine result in a separate
 local Git clone. Run `python scripts/replay_q17.py --help` for the checkout,
 evidence and independent manifest digest inputs. The 49 Python tests
 passed. Signature, workflow identity and delegation are unverified and
-remain M8 prerequisites. [Inputs, replay commands and results](M7-Q17-REPLAY.md)
+remain M8 prerequisites. [Inputs, replay commands and results](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/M7-Q17-REPLAY.md)
 
 The provisional crate allowlist is Apache-2.0 and MIT. Native and toolchain
 obligations still require review. The CRA-inspired calculator runs simulated
@@ -578,14 +578,14 @@ pinned. The published edition is the assessment baseline for SPDX 3.0.1.
 The initial validator reports the published Telco 1.2 label. The supplied CISA and BSI PDFs match the
 requested editions. Their SHA-256 digests and primary requirement locators
 are recorded. Direct publisher downloads returned HTTP 403, so matching
-their bytes to the supplied files remains open. [Telco verification table](M3-TELCO-1.2-VERIFICATION.md) · [CISA verification table](M3-CISA-2026-VERIFICATION.md) · [BSI verification table](M3-BSI-2.1.0-VERIFICATION.md)
-[Reference and applicability research](M3-PROFILE-BASELINES.md) · [Policy](../POLICY.md) · [Design](HANDOFF.md) · [Findings](FINDINGS.md)
+their bytes to the supplied files remains open. [Telco verification table](milestones/M3-TELCO-1.2-VERIFICATION.md) · [CISA verification table](milestones/M3-CISA-2026-VERIFICATION.md) · [BSI verification table](milestones/M3-BSI-2.1.0-VERIFICATION.md)
+[Reference and applicability research](milestones/M3-PROFILE-BASELINES.md) · [Policy](https://github.com/TakashiNinjouji/selfcert-example/blob/main/POLICY.md) · [Design](DESIGN.md) · [Findings](FINDINGS.md)
 
 The local M3 starter run on `0aef363` exercised eight checks on each SBOM. It recorded 12
 passes, two missing Tool associations and two unknown source hash results.
 Both overall results remain `UNKNOWN` for each profile. Identifiers, full
 dependency and hash coverage, signatures, operational evidence and actual
-delivery remain pending. The follow-up below records the generator link and version. [Initial profile measurements](M3-INITIAL-MEASUREMENTS.md)
+delivery remain pending. The follow-up below records the generator link and version. [Initial profile measurements](milestones/M3-INITIAL-MEASUREMENTS.md)
 
 On `35cb409`, the generator follow-up passed the two Telco tool checks
 on each SBOM and all 26 Python tests. Run `python scripts/run_checks.py`
@@ -593,7 +593,7 @@ and `python scripts/sbom_quality.py` to reproduce the result. The observed
 reports are `output/sbom-quality.json`, `output/sbom.log` and
 `output/binary.log`. The two source executable hash checks and all
 profile-wide results remain `UNKNOWN`.
-[Generator measurements](M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)
+[Generator measurements](milestones/M3-INITIAL-MEASUREMENTS.md#generator-linkage-follow-up)
 
 On `e8463c7`, the Cargo identifier and dependency follow-up passed all
 12 scoped checks across the two SBOMs and three profiles. The 39 Python
@@ -601,7 +601,7 @@ tests, six technical checks and both official SHACL validations passed.
 Run `python scripts/run_checks.py` and `python scripts/sbom_quality.py`
 and inspect `output/sbom-quality.json`. Coverage outside the resolved
 Cargo graph, actual delivery and signatures remain open.
-[Cargo profile measurements](M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
+[Cargo profile measurements](milestones/M3-INITIAL-MEASUREMENTS.md#cargo-identifier-and-dependency-follow-up)
 
 M8 remains `BLOCKED` / `NOT_DECLARED`. The project still needs a reviewed
 distribution inventory and approval, applicable checklist and SBOM

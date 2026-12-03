@@ -4,7 +4,7 @@ This local observation used `1037754` with the evidence-collection changes in th
 
 ## Reproduce the collection
 
-Activate the pinned tools as described in the [README](../README.md) and run the following from the repository root.
+Activate the pinned tools as described in the [README](https://github.com/TakashiNinjouji/selfcert-example/blob/main/README.md) and run the following from the repository root.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -52,7 +52,7 @@ The executables were byte-identical. SHA-256 was `e102b23a8a4641093a321ae374a005
 
 Each crate's README is also retained. The original `memchr` `COPYING` describes dual licensing, and the MIT file includes its copyright and permission notice. The installed Rust library notice lists a `memchr` 2.8.0 entry, distinct from Cargo's 2.8.3 entry. Confirm the exact toolchain archive identity and its terms separately. The reviewer must confirm applicable license branches, copyright notices and required source or other materials. For native objects, trace installed package ownership to the corresponding source and check actual terms, exceptions and delivery obligations. The installed package documents are starting points for that review.
 
-Local verification passed 21 Python tests, six technical checks, both official SPDX 3.0.1 SHACL and consistency checks, and four Gemara CUE validations. The evidence manifest verified. The maintainer's review and actual candidate archive verification remain pending. Release readiness is `BLOCKED` by the incomplete checklist, unresolved SBOM quality, and pending authorization verification, assurance exports and independent verification. [Release procedure](BINARY-RELEASE.md) · [Implementation status](IMPLEMENTATION-STATUS.md)
+Local verification passed 21 Python tests, six technical checks, both official SPDX 3.0.1 SHACL and consistency checks, and four Gemara CUE validations. The evidence manifest verified. The maintainer's review and actual candidate archive verification remain pending. Release readiness is `BLOCKED` by the incomplete checklist, unresolved SBOM quality, and pending authorization verification, assurance exports and independent verification. [Release procedure](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/BINARY-RELEASE.md) · [Implementation status](../IMPLEMENTATION-STATUS.md)
 
 ## Link evidence for the CI build
 

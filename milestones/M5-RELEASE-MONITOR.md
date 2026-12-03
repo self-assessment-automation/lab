@@ -9,7 +9,7 @@ scans the bytes via standard input without checking out the tag or running
 released code. The report records the release ID, tag, publication time,
 resolved commit, lockfile SHA-256 and observed RustSec database commit
 when available. This covers the first input and scan-result checks for A12.
-[Supported release policy](HANDOFF.md#7-security-and-cra-inspired-policy)
+[Supported release policy](../DESIGN.md#7-security-and-cra-inspired-policy)
 
 | Result | Meaning |
 | --- | --- |

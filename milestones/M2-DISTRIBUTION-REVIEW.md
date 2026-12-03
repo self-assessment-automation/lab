@@ -51,7 +51,7 @@ created. The overall release decision also reports incomplete checklist and
 SBOM quality, pending authorization verification and assurance exporters,
 and incomplete independent verification. Actual archive content, ABI support
 and recipient-supplied library assumptions still need verification.
-[Release procedure](BINARY-RELEASE.md) · [Approval record](../compliance/records/binary-review.json)
+[Release procedure](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/BINARY-RELEASE.md) · [Approval record](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/records/binary-review.json)
 
 ## Proposed materials for maintainer review
 
