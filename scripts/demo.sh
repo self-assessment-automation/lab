@@ -55,8 +55,9 @@ if [ -z "$SKIP_PLUGIN" ]; then
   step "5. Evaluate the same project with the Privateer plugin"
   python3 "$WORK/kit/export/gemara.py" policy
   python3 "$WORK/kit/export/gemara.py" reviews
-  GOBIN="$WORK/bin" go install "$PVTR_MODULE/cmd/selfcert-pvtr@$PVTR_REF"
-  "$WORK/bin/selfcert-pvtr" evaluate --root . --out output/pvtr-checklist-evaluation.json
+  cmd=${PVTR_MODULE##*/}   # the command is named after its repository
+  GOBIN="$WORK/bin" go install "$PVTR_MODULE/cmd/$cmd@$PVTR_REF"
+  "$WORK/bin/$cmd" evaluate --root . --out output/pvtr-checklist-evaluation.json
   python3 "$WORK/kit/evaluate/parity.py" output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
 fi
 
