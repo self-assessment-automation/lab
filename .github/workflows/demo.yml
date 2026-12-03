@@ -17,7 +17,7 @@ on:
         description: Plugin version, branch or commit
         default: v0.1.0-alpha.1
   push:
-    paths: [DEMO.md, scripts/demo.sh, .github/workflows/demo.yml]
+    paths: [DEMO.md, scripts/demo.sh, scripts/show_trace.py, .github/workflows/demo.yml]
 permissions:
   contents: read
 jobs:
@@ -44,4 +44,4 @@ jobs:
         run: scripts/demo.sh 2>&1 | tee demo.log
       - name: Summary
         if: ${{ !cancelled() }}
-        run: grep -E '^== |items match|Digests match|Signatures|detected|NOT_READY' demo.log >> "$GITHUB_STEP_SUMMARY" || true
+        run: grep -E '^== |items match|Digests match|Signatures|detected|NOT_READY|rules run|plan |review log|reviewed ' demo.log >> "$GITHUB_STEP_SUMMARY" || true

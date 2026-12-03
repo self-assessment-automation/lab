@@ -17,6 +17,8 @@ set -euo pipefail
 : "${SKIP_SIGNATURES:=}"   # set to 1 to check digests only, without gh
 : "${SKIP_PLUGIN:=}"       # set to 1 where Go modules cannot be downloaded
 
+HERE=$(cd "$(dirname "$0")" && pwd)
+
 step() { printf '\n== %s\n' "$*"; }
 
 step "1. Clone the sample project with the kit as a submodule"
@@ -51,17 +53,21 @@ python3 "$WORK/kit/review.py" record OC-5230-01 --answer yes --reviewer my-login
   --rationale "Adopted POLICY.md version 1.0"
 python3 "$WORK/kit/evaluate/selfcert.py" evaluate
 
+step "5. The Policy (L3) and the review log (L5) as Gemara documents"
+python3 "$WORK/kit/export/gemara.py" policy
+python3 "$WORK/kit/export/gemara.py" reviews
+python3 "$HERE/show_trace.py" OC-5230-01
+
 if [ -z "$SKIP_PLUGIN" ]; then
-  step "5. Evaluate the same project with the Privateer plugin"
-  python3 "$WORK/kit/export/gemara.py" policy
-  python3 "$WORK/kit/export/gemara.py" reviews
+  step "6. Evaluate the same project with the Privateer plugin"
   cmd=${PVTR_MODULE##*/}   # the command is named after its repository
   GOBIN="$WORK/bin" go install "$PVTR_MODULE/cmd/$cmd@$PVTR_REF"
   "$WORK/bin/$cmd" evaluate --root . --out output/pvtr-checklist-evaluation.json
   python3 "$WORK/kit/evaluate/parity.py" output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
+  python3 "$HERE/show_trace.py" OC-5230-01 output/pvtr-checklist-evaluation.json
 fi
 
-step "6. Change the reviewed policy"
+step "7. Change the reviewed policy"
 echo "edit" >> POLICY.md
 python3 "$WORK/kit/evaluate/selfcert.py" evaluate
 

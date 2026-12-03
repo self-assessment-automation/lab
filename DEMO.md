@@ -20,6 +20,17 @@ scripts/demo.sh
 
 Prepare once: Python 3, Git, Go 1.26 and an authenticated `gh` CLI.
 
+## Talk topics and where they are shown
+
+| Topic | Step | What to show | Recorded run or file |
+| --- | --- | --- | --- |
+| The kit | 4 | A new project starts at 0 `Passed`; one maintainer review makes one item `Passed` | [kit README](https://github.com/self-assessment-automation/kit#get-started) |
+| The Policy (L3) as an input | 5 | The item's assessment plan: review method, maximum review age as a parameter, required evidence | `output/gemara-policy.json`; the signed copy in each record of selfcert-example's `evidence` branch |
+| Review logs as L5 | 5 | The maintainer's entry with the SHA-256 of the reviewed file, referred to by the checklist entry | `output/gemara-reviews-<login>.json`; signed with the evaluation since `e17fb3a` |
+| Privateer integration | 6 | The plugin reads only Gemara documents and two local supplements, and matches the kit on all 69 items in results and rules | [pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess), its [selfcert](https://github.com/self-assessment-automation/pvtr-selfassess/actions/workflows/selfcert.yml) and [ci](https://github.com/self-assessment-automation/pvtr-selfassess/actions/workflows/ci.yml) runs |
+| Signed, verifiable results | 2, 3 | Signatures and digests of eleven files; a changed record is detected | [selfcert-example CI](https://github.com/TakashiNinjouji/selfcert-example/actions/workflows/ci.yml?query=branch%3Amain), [VERIFY-EVIDENCE.md](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md) |
+| Limits | 7, and below | Editing reviewed evidence voids the review; conformance is never declared by the tools; what Gemara cannot express yet | [GEMARA-SUPPLEMENTS.md](https://github.com/self-assessment-automation/kit/blob/main/GEMARA-SUPPLEMENTS.md) |
+
 ## 0. How it fits together
 
 Show the [diagram](README.md#how-the-repositories-fit-together): the kit
@@ -66,21 +77,45 @@ python3 kit/evaluate/selfcert.py evaluate        # 1 Passed
 A project starts with every item `Needs Review`. A maintainer review binds
 the answer to the SHA-256 of the evidence it covers.
 
-## 5. Evaluate the same project with the Privateer plugin
+## 5. The Policy (L3) and the review log (L5)
 
 ```bash
 python3 kit/export/gemara.py policy
 python3 kit/export/gemara.py reviews
+python3 "$LAB/scripts/show_trace.py" OC-5230-01
+```
+
+[show_trace.py](scripts/show_trace.py), from a clone of this repository at
+`$LAB` and run in the project directory, follows one item through the
+documents: the checklist entry names its assessment plan in the Policy
+and the rules that ran, and its evidence is the maintainer's entry in the
+review log, which records the SHA-256 of the reviewed file:
+
+```text
+gemara-checklist-evaluation.json: OC-5230-01 Passed
+  rules run: maintainer-answer, reviewer-authorized, review-fresh, evidence-reviewed, records-complete
+  plan MY-PROJECT-POLICY / AP-OC-5230-01 (L3 Policy):
+    method EV-REVIEW, parameters {"max-review-age-days": ["365"]}
+    Maintainer review recording the SHA-256 of POLICY.md. A review older than 365 days does not count.
+  evidence OC-5230-01-review (EvaluationLog) -> MY-PROJECT-REVIEWS-MY-LOGIN / OC-5230-01
+    review log (L5): Passed, "Adopted POLICY.md version 1.0"
+      reviewed POLICY.md sha256:…
+```
+
+## 6. Evaluate the same project with the Privateer plugin
+
+```bash
 go install github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@v0.1.0-alpha.1
 pvtr-selfassess evaluate --root . --out output/pvtr-checklist-evaluation.json
 python3 kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
+python3 "$LAB/scripts/show_trace.py" OC-5230-01 output/pvtr-checklist-evaluation.json
 ```
 
 Expected: `69 of 69 items match … ; rules differ for 0 items`. The plugin
 reads only Gemara documents and the two local supplements, and agrees with
 the kit in each result and in the rules that decided it.
 
-## 6. Change the reviewed policy
+## 7. Change the reviewed policy
 
 ```bash
 echo "edit" >> POLICY.md
