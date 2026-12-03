@@ -4,6 +4,24 @@ Target release: `v0.1.0-poc.1` of selfcert-example. Implementation status descri
 
 Acceptance IDs refer to the [PoC criteria](ALPHA-COMPLETION.md). Run and artifact references appear in the [implementation status](IMPLEMENTATION-STATUS.md). Maintainer decisions and the target design are recorded in the [handoff](DESIGN.md).
 
+## Workstreams
+
+The milestones below are grouped into four workstreams. Each spans
+several repositories.
+
+| Workstream | Aim | Milestones | Repositories | State on 2026-12-04 |
+| --- | --- | --- | --- | --- |
+| W1 Gemara adoption | Express every evaluation input and output as a Gemara document, keeping what Gemara cannot express in removable local supplements | M3, M4, M6 | selfcert-kit, selfcert-pvtr | Implemented for the checklist: L1, L2, L3 and L5 are inputs, L5 and L6 outputs. The two evaluators agree in results and in the rules they ran. Feedback drafts are not yet posted. |
+| W2 Pipeline for self-certification | Evaluate, sign, record, verify and monitor automatically, so that a third party can check the result | M1, M2, M5, M7, M8 | selfcert-example, selfcert-kit | Evaluation, signing of eleven files, append-only records, verification and monitoring run. Four decision blockers remain. |
+| W3 Adoption | Make the approach easy to start with and acceptable to the communities involved | M4 | selfcert-kit, selfcert-pvtr | Kit and plugin are separate, licensed and tested repositories with two adopters. Recreation in this organization and releases follow after 2026-12-08. |
+| W4 Information | Keep plans, status and findings in one place, and each project repository to its own purpose | all | this repository | Research records moved here. The structure diagram and the demonstration are being updated. |
+
+Next, in order: the structure diagram and the demonstration (W4), a fixed
+demonstration commit, then the recreation in this organization with the
+first releases (W3), the feedback to Gemara and Privateer (W1), and the
+remaining blockers: reviewer authorization, independent verification,
+SBOM quality and the declaration (W2).
+
 ## M1 Development and CI Baseline
 
 - **Objective.** Establish a repeatable x86-64 GNU build and a technical CI job that preserves usable diagnostics.
@@ -47,8 +65,8 @@ reusable kit. Other projects can apply the 69-control catalog, the
 evaluator and the templates without the Rust sample. [Kit](https://github.com/TakashiNinjouji/selfcert-kit)
 
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
-- **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. The Gemara Guidance Catalog is the source of the checklist, the evaluator reads the Control Catalog generated from it, and the decision reads the Evaluation Log. The policy and gates are exported to the experimental Gemara Policy and Enforcement Log schemas, which covers part of A15. Maintainer reviews are also written as Gemara Evaluation Logs, one per reviewer, and the selfcert-pvtr plugin evaluates from these logs and the Policy. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
-- **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. In CI on the branch with the 2026-12-03 records, 67 items were `Passed`. The two completeness affirmations remain `Needs Review` because no affirmation is recorded. The selfcert-pvtr Privateer plugin, evaluating from the Policy and the review logs, matched all 69 results on the sample and the kit example. [Checklist mapping](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/checklist.json) · [Assessment tests](https://github.com/TakashiNinjouji/selfcert-example/blob/main/tests/test_checklist.py)
+- **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. The Gemara Guidance Catalog is the source of the checklist, the evaluator reads the Control Catalog generated from it, and the decision reads the Evaluation Log. The policy and gates are exported to the experimental Gemara Policy and Enforcement Log schemas, which covers part of A15. Maintainer reviews, technical results and project-specific checks are also written as Gemara Evaluation Logs, and the selfcert-pvtr plugin evaluates from these logs and the Policy. Each checklist entry names its assessment plan, the rules that applied and the log entries its result rests on. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
+- **Verification.** CUE validation and fixture checks for missing, changed and negative review evidence passed. In CI on the branch with the 2026-12-03 records, 67 items were `Passed`. The two completeness affirmations remain `Needs Review` because no affirmation is recorded. The selfcert-pvtr Privateer plugin, evaluating from these Gemara documents, matched all 69 results and the rules run for each, on the sample, the kit example and three synthetic scenarios with `Failed` and `Unknown` items. [Checklist mapping](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/checklist.json) · [Assessment tests](https://github.com/TakashiNinjouji/selfcert-example/blob/main/tests/test_checklist.py)
 - **Acceptance.** A06–A07, A14–A17, A19.
 - **Open questions.** Do local fields preserve the meaning and applicability of each original question? Which reviews can be reused after an input changes? How should inaccessible operational evidence be recorded?
 
@@ -75,7 +93,7 @@ The maintainer still reviews detection coverage and the method used.
 ## M7 Verifiable Self-Certification
 
 - **Objective.** Bind evidence, workflow identity, scope and authorization, and let a third party verify the resulting assessment and declaration lifecycle.
-- **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Each passed evaluation of `main` is signed with a GitHub artifact attestation, copies of the signed files are kept on the `evidence` branch, and a script verifies them and can write a Gemara Audit Log of the result. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md) Authenticated standing delegation, declaration issuance and independent replay remain open.
+- **Implementation.** Partially implemented. A local digest manifest, archive verifier and gated draft attestation steps exist. Each passed evaluation of `main` is signed with a GitHub artifact attestation, now covering eleven files including the Gemara Policy and the Evaluation Logs of both evaluators, copies of the signed files are kept on the `evidence` branch, and a script verifies them and can write a Gemara Audit Log of the result. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md) Authenticated standing delegation, declaration issuance and independent replay remain open.
 - **Verification.** Local manifest checks and archive fixtures passed, including executable tampering. A local Q17 replay used a separate clone and saved evidence and rejected modified inputs. On `main` at `6f25d6f`, signing succeeded, the signature was recorded in Rekor and verification in the job passed. [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) The first monitoring record was signed the same way. Independent verification and replay outside CI, authorization verification and signing through the kit workflow from another repository remain unverified. [Q17 replay](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/M7-Q17-REPLAY.md) [Manifest](https://github.com/TakashiNinjouji/selfcert-example/blob/main/scripts/manifest.py) · [Archive tests](https://github.com/TakashiNinjouji/selfcert-example/blob/main/tests/test_binary.py)
 - **Acceptance.** A09–A10, A23–A24, A26–A27.
 - **Open questions.** How should verifiers confirm authorization freshness, exact source and workflow identity, and access to the required evidence? What evidence is sufficient for the OpenChain process?

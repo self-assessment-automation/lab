@@ -75,6 +75,21 @@ times change on every run. In the same CI run, the sample's `asOf` was
 because the template sets no time zone.
 [Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
+## Signing the inputs as well as the result
+
+Signing only the checklist evaluation left the documents it rests on, the
+Policy and the review and check logs, unsigned, so a verifier could not
+confirm that both evaluators had used the same inputs. Signing a variable
+set of files needed one list shared by the record and the signing job,
+because the number of review logs depends on the number of reviewers.
+Linking each checklist entry to the log entries it rests on used Gemara
+evidence mappings with `reference-id` and `entry-id`; the digest of a
+referenced log is not stated in the entry, since the logs are written in
+the same run and signed together. Once the Python evaluator recorded the
+rules it applied, they matched the plugin's for every item, so the rule
+order of the Privateer SDK, which stops at the first `Failed` step, also
+describes the kit's status rule.
+
 ## Reorganizing the repositories
 
 Moving the research records out of selfcert-example kept their history,

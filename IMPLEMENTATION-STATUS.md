@@ -6,7 +6,7 @@ selfcert-example for the Rust sample and its signed records, and this
 repository for the research records. Runs, commits and PR numbers below
 belong to selfcert-example unless stated otherwise.
 
-Status through PR #49 on 2026-12-03 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
+Status through selfcert-example PR #59 on 2026-12-04 JST. The target is `v0.1.0-poc.1`. The current reports show `NOT_DECLARED` and `BLOCKED`. CI success records a technical result for the tested revision. [PoC acceptance criteria](ALPHA-COMPLETION.md) · [Roadmap](ROADMAP.md)
 
 ## Current figures
 
@@ -20,11 +20,11 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Manual and hybrid items | 54 manual, 15 hybrid | [Checklist mapping](https://github.com/TakashiNinjouji/selfcert-example/blob/main/compliance/checklist.json) |
 | Technical checks | Six gating checks passed; `supply` and `monitor` passed | Same run |
 | Decision | `NOT_DECLARED`, release `BLOCKED` with four blockers: `CHECKLIST_INCOMPLETE`, `SBOM_QUALITY_NOT_PASSED`, `AUTHORIZATION_VERIFICATION_NOT_IMPLEMENTED` and `INDEPENDENT_VERIFICATION_NOT_COMPLETE` | [scripts/decision.py](https://github.com/TakashiNinjouji/selfcert-example/blob/main/scripts/decision.py) |
-| Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f` | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) |
+| Signing | Each passed evaluation of `main` is signed; first signed on `6f25d6f`. Since `e17fb3a`, eleven files: the evaluation, readiness and CDXA, the Gemara Policy, the technical-check catalog and log, the project-check log, the review log, the plugin's log and the two comparison reports | [Run 46954110095](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46954110095) · [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463) |
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
-| Gemara documents | Used by the evaluation: checklist and technical catalogs and logs (L2, L5). Also written and validated: SBOM quality catalog and log, capabilities and threats (stable schemas); guidance, policy, enforcement and audit logs (experimental) | Same run |
+| Gemara documents | Inputs of the evaluators: guidance and checklist catalogs (L1, L2), the Policy (L3), and the review, technical-check and project-check Evaluation Logs (L5). Outputs: the checklist Evaluation Log, with each entry linked to its plan, rules and evidence, and the Enforcement Log (L6). Also written and validated: SBOM quality catalog and log, capabilities, threats and audit logs | [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463) |
 | Python tests | 137 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
-| Privateer plugin | selfcert-pvtr at `671b7c6` matched all 69 results on the sample and the kit example, and in three synthetic scenarios with `Failed` and `Unknown` items | [Branch run 47061155962](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47061155962) |
+| Privateer plugin | selfcert-pvtr matched all 69 results and the rules run for each, on the sample, the kit example and three synthetic scenarios with 7 `Failed` and 4 `Unknown` items | [Branch run 47091041732](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47091041732) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md)
 
@@ -221,6 +221,25 @@ Evaluation Log (L5) and the technical results instead of
 33 `Passed` and 1 `Needs Review` for ISO/IEC 5230 and 34 and 1 for
 ISO/IEC 18974, the four blockers were unchanged, and the kit example
 reported 69 `Needs Review`. [Branch run 47047853278](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47047853278)
+
+## Signed Gemara documents and traceable evaluation (M4, M7)
+
+Since selfcert-example PR #58, the `attest` job signs every Gemara document
+that the two evaluators read or write, besides the evaluation, readiness
+and CDXA files. One list, from `supply_records.py subjects`, decides both
+the record's `attestation.subjects` and the files signed, so older records
+keep their own list. On `main` at `e17fb3a`, eleven files were signed and
+verified in the job, the record was appended, and a local digest check of
+the eleven stored copies passed. [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463)
+
+Since selfcert-kit PR #8, each entry of the checklist Evaluation Log names
+its assessment plan in the Policy, the rules that applied in the order the
+plugin runs them, and evidence mappings to the review log entry, the
+technical check results and the project-check entry. The comparison with
+the plugin now also fails when the two evaluators ran different rules. On
+the branch, no item differed in result or rules, on the sample, on the kit
+example and in the three synthetic scenarios.
+[Branch run 47091041732](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47091041732)
 
 ## Check results as Gemara logs (M4)
 
