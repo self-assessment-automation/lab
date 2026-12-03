@@ -50,17 +50,19 @@ python3 "$WORK/kit/evaluate/selfcert.py" evaluate
 python3 "$WORK/kit/review.py" record OC-5230-01 --answer yes --reviewer my-login \
   --rationale "Adopted POLICY.md version 1.0"
 python3 "$WORK/kit/evaluate/selfcert.py" evaluate
+
+if [ -z "$SKIP_PLUGIN" ]; then
+  step "5. Evaluate the same project with the Privateer plugin"
+  python3 "$WORK/kit/export/gemara.py" policy
+  python3 "$WORK/kit/export/gemara.py" reviews
+  GOBIN="$WORK/bin" go install "$PVTR_MODULE/cmd/selfcert-pvtr@$PVTR_REF"
+  "$WORK/bin/selfcert-pvtr" evaluate --root . --out output/pvtr-checklist-evaluation.json
+  python3 "$WORK/kit/evaluate/parity.py" output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
+fi
+
+step "6. Change the reviewed policy"
 echo "edit" >> POLICY.md
 python3 "$WORK/kit/evaluate/selfcert.py" evaluate
-
-if [ -n "$SKIP_PLUGIN" ]; then step "Done (plugin step skipped)"; echo "Working directory: $WORK"; exit 0; fi
-
-step "5. Evaluate the same project with the Privateer plugin"
-python3 "$WORK/kit/export/gemara.py" policy
-python3 "$WORK/kit/export/gemara.py" reviews
-GOBIN="$WORK/bin" go install "$PVTR_MODULE/cmd/selfcert-pvtr@$PVTR_REF"
-"$WORK/bin/selfcert-pvtr" evaluate --root . --out output/pvtr-checklist-evaluation.json
-python3 "$WORK/kit/evaluate/parity.py" output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
 
 step "Done"
 echo "Working directory: $WORK"
