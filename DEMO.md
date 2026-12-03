@@ -144,3 +144,29 @@ maintainer reviews it again.
 Without network or `gh`, show the latest green run of the demo workflow
 and run the script with `SKIP_SIGNATURES=1 SKIP_PLUGIN=1`, which checks the
 digests only and skips the plugin.
+The fallback recording below shows all seven steps.
+
+## Recording
+
+A recording of a real run serves as the fallback during the talk. With
+`DEMO_PACE=typed`, the script runs the same commands as above, but types
+each one before running it, gives each step a screen with its heading and
+what it shows, and opens and closes with a card naming the repositories,
+versions and date. Every command and every output is real; only the pace
+changes. The demo workflow runs both paces.
+
+Set the terminal to 100 columns by 28 rows, a large font and a dark
+background. Use a neutral prompt, since the prompt is not recorded but the
+window may be. Then, with Python 3, Git, Go 1.26, an authenticated `gh` and
+[asciinema](https://asciinema.org):
+
+```bash
+export KIT_REF=v0.1.0-alpha.2
+asciinema rec --idle-time-limit 2 -c 'DEMO_PACE=typed scripts/demo.sh' demo.cast
+```
+
+`--idle-time-limit` shortens waiting, such as `go install`, to two
+seconds, as the opening card says. Before sharing the recording, check
+its first line for environment values, and its output for local paths or
+names. Pacing can be changed with `TYPE_DELAY`, `STEP_PAUSE` and
+`AFTER_PAUSE` (seconds).
