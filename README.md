@@ -33,7 +33,7 @@ Nothing here is a claim of conformance.
 
 ## Planned move to this organization
 
-After the talk at Automotive Linux Summit on 2026-12-08, the three
+After 2026-12-08, the three
 projects are to be recreated in this organization: the kit as `kit`, the
 Privateer plugin as `pvtr-selfassess`, following the Privateer naming
 convention, and the sample as `example`. Their Git history is to be
