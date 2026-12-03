@@ -11,17 +11,16 @@ several repositories.
 
 | Workstream | Aim | Milestones | Repositories | State on 2026-12-04 |
 | --- | --- | --- | --- | --- |
-| W1 Gemara adoption | Express every evaluation input and output as a Gemara document, keeping what Gemara cannot express in removable local supplements | M3, M4, M6 | kit, pvtr-selfassess | Implemented for the checklist: L1, L2, L3 and L5 are inputs, L5 and L6 outputs. The two evaluators agree in results and in the rules they ran. Feedback drafts are not yet posted. |
-| W2 Pipeline for self-certification | Evaluate, sign, record, verify and monitor automatically, so that a third party can check the result | M1, M2, M5, M7, M8 | selfcert-example, kit | Evaluation, signing of eleven files, append-only records, verification and monitoring run. Four decision blockers remain. |
-| W3 Adoption | Make the approach easy to start with and acceptable to the communities involved | M4 | kit, pvtr-selfassess | Kit and plugin are licensed, tested repositories in this organization, tagged v0.1.0-alpha.1 and used by the sample. The demonstration runs against them. The sample stays where it is until after 2026-12-08. |
-| W4 Information | Keep plans, status and findings in one place, and each project repository to its own purpose | all | this repository | Research records moved here. The structure diagram, the demonstration and its workflow are up to date. |
+| W1 Gemara adoption | Express every evaluation input and output as a Gemara document, keeping what Gemara cannot express in removable local supplements | M3, M4, M6 | kit, pvtr-selfassess | Implemented for the checklist: L1, L2, L3 and L5 are inputs, L5 and L6 outputs. The two evaluators agree in results, in the rules they ran and in the evidence they name. Feedback drafts are not yet posted. |
+| W2 Pipeline for self-certification | Evaluate, sign, record, verify and monitor automatically, so that a third party can check the result | M1, M2, M5, M7, M8 | selfcert-example, kit | Evaluation, signing of eleven files, append-only records, verification and monitoring run with kit and plugin v0.1.0-alpha.2. The six-hour schedule does not run reliably; monitoring records come from manual runs. Four decision blockers remain. |
+| W3 Adoption | Make the approach easy to start with and acceptable to the communities involved | M4 | kit, pvtr-selfassess | Kit and plugin are licensed, tested repositories in this organization, at v0.1.0-alpha.2 and used by the sample. Their earlier repositories are archived. The sample is to be recreated here after 2026-12-08. |
+| W4 Information | Keep plans, status and findings in one place, and each project repository to its own purpose | all | this repository | Research records moved here. The structure diagram, the demonstration with its talk map and its workflow are up to date. |
 
 Next, in order: a fixed demonstration commit and a rehearsal on
-2026-12-07 (W4); after 2026-12-08, archiving selfcert-kit and
-selfcert-pvtr and deciding whether the sample moves here (W3), the
-feedback to Gemara and Privateer (W1), and the remaining blockers:
-reviewer authorization, independent verification, SBOM quality and the
-declaration (W2).
+2026-12-07 (W4); after 2026-12-08, recreating the sample in this
+organization (W3), the feedback to Gemara and Privateer (W1), and the
+remaining blockers: reviewer authorization, independent verification,
+SBOM quality and the declaration (W2).
 
 ## M1 Development and CI Baseline
 

@@ -77,12 +77,13 @@ Nothing here is a claim of conformance.
 
 On 2026-12-03 the kit and the Privateer plugin were recreated here with
 their Git history as `kit` and `pvtr-selfassess`, following the Privateer
-naming convention, and tagged v0.1.0-alpha.1. The sample project uses
-both. Their earlier repositories, selfcert-kit and selfcert-pvtr, stay
-active until after 2026-12-08 and are then archived read-only, so that
-their CI runs and links stay verifiable. Whether the sample moves here as
-`example`, with signed evidence records starting anew, is decided after
-2026-12-08.
+naming convention, and tagged v0.1.0-alpha.1; v0.1.0-alpha.2 followed on
+2026-12-04. The sample project uses both. Their earlier repositories,
+selfcert-kit and selfcert-pvtr, point here and were archived read-only on
+2026-12-04, so that their CI runs and links stay verifiable. After
+2026-12-08 the sample is to be recreated here as `example`, with signed
+evidence records starting anew; selfcert-example is then archived and
+keeps its records verifiable.
 
 ## Applying Gemara to OpenChain self-certification
 
