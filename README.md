@@ -13,6 +13,48 @@ the sample project live in their own repositories.
 | [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example) | Rust sample project that uses the kit, with its records and signed evidence |
 | lab | These research records |
 
+## How the repositories fit together
+
+The kit turns the OpenChain checklists into Gemara catalogs and evaluates
+a project's records against them. The plugin evaluates the same project
+from the Gemara documents alone. The sample project keeps the records and
+the signed results of both.
+
+```mermaid
+flowchart TB
+  subgraph KIT["selfcert-kit"]
+    L1["L1 Guidance Catalog: 69 questions"] --> L2["L2 Control Catalog"]
+    PY["Python evaluator"]
+  end
+  subgraph EX["selfcert-example"]
+    REC["Policy text, review records,<br/>technical checks"]
+    L3["L3 Policy"]
+    L5I["L5 review, technical-check<br/>and project-check logs"]
+    L5K["L5 checklist log"]
+    L6["L6 Enforcement Log"]
+  end
+  subgraph PV["selfcert-pvtr"]
+    PL["Privateer plugin"] --> L5P["L5 checklist log"]
+  end
+  L2 --> PY
+  REC --> PY
+  PY --> L3 & L5I & L5K
+  L5K --> L6
+  L2 & L3 & L5I --> PL
+  L5K & L5P --> CMP{"Same results and rules<br/>for all 69 items?"}
+  CMP --> SIGN["Signed with the L3 and L5 documents,<br/>copies on the append-only evidence branch"]
+```
+
+| Repository | Holds | Does not hold |
+| --- | --- | --- |
+| [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Catalogs, evaluator, templates, reusable workflow, its design notes and the list of local supplements to Gemara | Research records or anything specific to one project |
+| [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | The Privateer plugin, its use, the feasibility spike and its own self-assessment | A second description of the kit |
+| [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example) | The Rust sample, its policy, records and signed evidence, and the steps to verify them | Research records or the kit's design |
+| lab | Plans, verified progress, findings, acceptance criteria, design, feedback drafts, the demonstration and the working rules | Code or a project's own records |
+
+Progress and findings are written here only. Each project README
+describes its own role and links here.
+
 The documents were moved here from selfcert-example on 2026-12-03 with
 their history. In them, "this repository" refers to selfcert-example.
 Nothing here is a claim of conformance.
