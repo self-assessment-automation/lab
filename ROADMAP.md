@@ -11,16 +11,17 @@ several repositories.
 
 | Workstream | Aim | Milestones | Repositories | State on 2026-12-04 |
 | --- | --- | --- | --- | --- |
-| W1 Gemara adoption | Express every evaluation input and output as a Gemara document, keeping what Gemara cannot express in removable local supplements | M3, M4, M6 | selfcert-kit, selfcert-pvtr | Implemented for the checklist: L1, L2, L3 and L5 are inputs, L5 and L6 outputs. The two evaluators agree in results and in the rules they ran. Feedback drafts are not yet posted. |
-| W2 Pipeline for self-certification | Evaluate, sign, record, verify and monitor automatically, so that a third party can check the result | M1, M2, M5, M7, M8 | selfcert-example, selfcert-kit | Evaluation, signing of eleven files, append-only records, verification and monitoring run. Four decision blockers remain. |
-| W3 Adoption | Make the approach easy to start with and acceptable to the communities involved | M4 | selfcert-kit, selfcert-pvtr | Kit and plugin are separate, licensed and tested repositories with two adopters. Recreation in this organization and releases follow after 2026-12-08. |
-| W4 Information | Keep plans, status and findings in one place, and each project repository to its own purpose | all | this repository | Research records moved here. The structure diagram and the demonstration are being updated. |
+| W1 Gemara adoption | Express every evaluation input and output as a Gemara document, keeping what Gemara cannot express in removable local supplements | M3, M4, M6 | kit, pvtr-selfassess | Implemented for the checklist: L1, L2, L3 and L5 are inputs, L5 and L6 outputs. The two evaluators agree in results and in the rules they ran. Feedback drafts are not yet posted. |
+| W2 Pipeline for self-certification | Evaluate, sign, record, verify and monitor automatically, so that a third party can check the result | M1, M2, M5, M7, M8 | selfcert-example, kit | Evaluation, signing of eleven files, append-only records, verification and monitoring run. Four decision blockers remain. |
+| W3 Adoption | Make the approach easy to start with and acceptable to the communities involved | M4 | kit, pvtr-selfassess | Kit and plugin are licensed, tested repositories in this organization, tagged v0.1.0-alpha.1 and used by the sample. The demonstration runs against them. The sample stays where it is until after 2026-12-08. |
+| W4 Information | Keep plans, status and findings in one place, and each project repository to its own purpose | all | this repository | Research records moved here. The structure diagram, the demonstration and its workflow are up to date. |
 
-Next, in order: the structure diagram and the demonstration (W4), a fixed
-demonstration commit, then the recreation in this organization with the
-first releases (W3), the feedback to Gemara and Privateer (W1), and the
-remaining blockers: reviewer authorization, independent verification,
-SBOM quality and the declaration (W2).
+Next, in order: a fixed demonstration commit and a rehearsal on
+2026-12-07 (W4); after 2026-12-08, archiving selfcert-kit and
+selfcert-pvtr and deciding whether the sample moves here (W3), the
+feedback to Gemara and Privateer (W1), and the remaining blockers:
+reviewer authorization, independent verification, SBOM quality and the
+declaration (W2).
 
 ## M1 Development and CI Baseline
 
@@ -58,11 +59,11 @@ security assurance questions. Local wording gaps and scope decisions are
 recorded for the rule design phase. The first two rules inspect the date of
 the latest completed review, with the same 18-month rule for both standards.
 Both results are `UNKNOWN` on the empty real history.
-[Checklist crosswalk](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/docs/CHECKLIST-CROSSWALK.md) · [Date checks](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/docs/REVIEW-DATES.md)
+[Checklist crosswalk](https://github.com/self-assessment-automation/kit/blob/main/docs/CHECKLIST-CROSSWALK.md) · [Date checks](https://github.com/self-assessment-automation/kit/blob/main/docs/REVIEW-DATES.md)
 
 The language-independent core of this milestone is extracted into a
 reusable kit. Other projects can apply the 69-control catalog, the
-evaluator and the templates without the Rust sample. [Kit](https://github.com/TakashiNinjouji/selfcert-kit)
+evaluator and the templates without the Rust sample. [Kit](https://github.com/self-assessment-automation/kit)
 
 - **Objective.** Trace both OpenChain checklists to adopted policy and real operational evidence, then evaluate rules with explicit freshness and applicability.
 - **Implementation.** Partially implemented. The repository has checklist paraphrases, two kinds of Gemara catalogs and logs, and a review-record checker. The Gemara Guidance Catalog is the source of the checklist, the evaluator reads the Control Catalog generated from it, and the decision reads the Evaluation Log. The policy and gates are exported to the experimental Gemara Policy and Enforcement Log schemas, which covers part of A15. Maintainer reviews, technical results and project-specific checks are also written as Gemara Evaluation Logs, and the selfcert-pvtr plugin evaluates from these logs and the Policy. Each checklist entry names its assessment plan, the rules that applied and the log entries its result rests on. Effective requirements, GitHub evidence collectors and substantive OPA rules are pending.
