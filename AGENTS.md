@@ -1,28 +1,44 @@
-# Agent instructions
-Keep the Rust example minimal. Preserve Apache-2.0 and REUSE metadata. Never fabricate checklist evidence or affirm conformance on the maintainer's behalf. Keep technical evaluation distinct from human review. Update tests, documentation and evidence mapping when controls change. Never expose private vulnerability reports or credentials.
+# Working rules for the experiment
 
-Read [the engineering handoff](https://github.com/self-assessment-automation/lab/blob/main/DESIGN.md) for the design and
-[implementation status](https://github.com/self-assessment-automation/lab/blob/main/IMPLEMENTATION-STATUS.md) for verified progress.
-Work in milestone order toward `v0.1.0-poc.1`. Follow the DCO requirements in
-[CONTRIBUTING.md](CONTRIBUTING.md). Use only genuine contributor sign-offs.
+These rules apply to work on the experiment across its repositories:
+[selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit),
+[selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr),
+[selfcert-example](https://github.com/TakashiNinjouji/selfcert-example)
+and this repository. They were first written for selfcert-example and
+moved here on 2026-12-03 with their history.
 
-Use the checked-in Cargo.lock and rust-toolchain.toml. Follow the local setup
-in [README.md](README.md). Before reporting CI success, verify the run and
-commit in GitHub Actions. Preserve failure diagnostics and enforce the existing
-technical, distribution and declaration gates.
+## Evidence and review
 
-## Documentation and experimental progress
+Never fabricate checklist evidence or affirm conformance on the
+maintainer's behalf. Keep technical evaluation distinct from human review.
+Never expose private vulnerability reports or credentials. Do not change a
+file that a maintainer review cites by digest without a new review.
 
-For every substantive implementation change:
+## Changes
 
-- Identify the affected experimental milestones and acceptance criteria.
-- Update docs/IMPLEMENTATION-STATUS.md using verified implementation and test results.
-- Update docs/ROADMAP.md when milestone status changes.
-- Update docs/FINDINGS.md when an experiment produces a meaningful observation, limitation, or unresolved technical question.
-- Update README.md only when the public-facing project overview or milestone summary requires revision.
+Keep the Rust sample in selfcert-example minimal. Preserve Apache-2.0,
+CC0-1.0 where it applies, and REUSE metadata. Update tests, documentation
+and the evidence mapping when controls change. Follow the DCO requirements
+of each repository and use only genuine contributor sign-offs. Use the
+checked-in lock files and toolchain pins. Before reporting CI success,
+verify the run and the commit in GitHub Actions. Preserve failure
+diagnostics and enforce the existing technical, distribution and
+declaration gates.
 
-Distinguish implementation status from verification status.  
-A successful CI run does not by itself establish conformance to a standard.
-Do not mark a milestone as experimentally verified without supporting evidence.
-Treat identified limitations and unsuccessful experiments as potentially valuable findings.
-Keep the documentation technically neutral, concise, and consistent with the experimental purpose of the project.
+## Records in this repository
+
+Read the [design](DESIGN.md) and the [implementation status](IMPLEMENTATION-STATUS.md)
+before starting. For every substantive implementation change:
+
+- Identify the affected milestones and acceptance criteria in [ALPHA-COMPLETION.md](ALPHA-COMPLETION.md).
+- Update [IMPLEMENTATION-STATUS.md](IMPLEMENTATION-STATUS.md) with verified implementation and test results, citing the CI run.
+- Update [ROADMAP.md](ROADMAP.md) when a milestone status changes.
+- Update [FINDINGS.md](FINDINGS.md) when an experiment produces a meaningful observation, limitation or open question.
+- Update a project's README only when its public overview requires revision.
+
+Distinguish implementation status from verification status. A successful
+CI run does not by itself establish conformance to a standard. Do not mark
+a milestone as experimentally verified without supporting evidence. Treat
+limitations and unsuccessful experiments as potentially valuable findings.
+Keep the documentation technically neutral, concise and consistent with
+the experimental purpose of the project.

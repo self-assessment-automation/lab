@@ -75,6 +75,17 @@ times change on every run. In the same CI run, the sample's `asOf` was
 because the template sets no time zone.
 [Kit export mapping](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/export/CDXA.md)
 
+## Reorganizing the repositories
+
+Moving the research records out of selfcert-example kept their history,
+but two kinds of reference could not follow. The reviewed procedures link
+to two documents that moved to selfcert-kit; editing the procedures would
+void the reviews that cite their digest, so short pages remain at the old
+paths. Append-only records and earlier CI logs name the old paths, and
+they stay as written. Renaming or recreating a repository raises the same
+question for signed evidence: an attestation names the repository and
+workflow that signed it, so a verifier has to know the earlier name.
+
 ## Gemara reference exports
 
 Generating the Guidance Catalog, Policy and Enforcement Log from the
