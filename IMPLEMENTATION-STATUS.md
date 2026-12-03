@@ -24,7 +24,7 @@ Figures from the main run after PR #49 on `389572a`, unless stated otherwise.
 | Monitoring records | First from a manual run on `main` at 2026-12-02T20:36:27Z, then from the first scheduled run at 21:41Z; the schedule had not run since 2026-12-01 | [Manual run 46964864586](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46964864586) · [Scheduled run 46976967754](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/46976967754) |
 | Gemara documents | Inputs of the evaluators: guidance and checklist catalogs (L1, L2), the Policy (L3), and the review, technical-check and project-check Evaluation Logs (L5). Outputs: the checklist Evaluation Log, with each entry linked to its plan, rules and evidence, and the Enforcement Log (L6). Also written and validated: SBOM quality catalog and log, capabilities, threats and audit logs | [Run 47161576463](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47161576463) |
 | Python tests | 137 passed | [Branch run 47054091514](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47054091514) |
-| Privateer plugin | selfcert-pvtr matched all 69 results and the rules run for each, on the sample, the kit example and three synthetic scenarios with 7 `Failed` and 4 `Unknown` items | [Branch run 47091041732](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47091041732) |
+| Privateer plugin | selfcert-pvtr matched all 69 results and the rules run for each, on the sample, the kit example and three synthetic scenarios with 7 `Failed` and 4 `Unknown` items | [Run 47163179418](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47163179418) |
 
 Verify a signed evaluation with `python scripts/verify_evidence.py --commit <sha>`. [Verification steps](https://github.com/TakashiNinjouji/selfcert-example/blob/main/docs/VERIFY-EVIDENCE.md)
 
@@ -237,9 +237,10 @@ its assessment plan in the Policy, the rules that applied in the order the
 plugin runs them, and evidence mappings to the review log entry, the
 technical check results and the project-check entry. The comparison with
 the plugin now also fails when the two evaluators ran different rules. On
-the branch, no item differed in result or rules, on the sample, on the kit
-example and in the three synthetic scenarios.
-[Branch run 47091041732](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47091041732)
+`main` at `a0d868c`, no item differed in result or rules, on the sample,
+on the kit example and in the three synthetic scenarios, and the run was
+signed and recorded.
+[Run 47163179418](https://github.com/TakashiNinjouji/selfcert-example/actions/runs/47163179418)
 
 ## Check results as Gemara logs (M4)
 
