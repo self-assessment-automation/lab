@@ -6,13 +6,15 @@
 #   WORK=/tmp/demo scripts/demo.sh  # keep the working directory
 #
 # The repositories are variables. The defaults are the kit and the plugin
-# in self-assessment-automation at v0.1.0-alpha.1.
+# in self-assessment-automation: the plugin at v0.1.0-alpha.2 and the kit
+# at KIT_REF, a branch or tag.
 set -euo pipefail
 
 : "${EXAMPLE_REPO:=TakashiNinjouji/selfcert-example}"
 : "${KIT_REPO:=self-assessment-automation/kit}"
+: "${KIT_REF:=main}"
 : "${PVTR_MODULE:=github.com/self-assessment-automation/pvtr-selfassess}"
-: "${PVTR_REF:=v0.1.0-alpha.1}"
+: "${PVTR_REF:=v0.1.0-alpha.2}"
 : "${WORK:=$(mktemp -d)}"
 : "${SKIP_SIGNATURES:=}"   # set to 1 to check digests only, without gh
 : "${SKIP_PLUGIN:=}"       # set to 1 where Go modules cannot be downloaded
@@ -44,7 +46,7 @@ git worktree remove --force "$WORK/ledger"
 git branch -q -D tampered
 
 step "4. Start a new project with the kit"
-git clone -q "https://github.com/$KIT_REPO" "$WORK/kit"
+git clone -q --branch "$KIT_REF" "https://github.com/$KIT_REPO" "$WORK/kit"
 mkdir "$WORK/my-project"
 cd "$WORK/my-project"
 python3 "$WORK/kit/init.py" --target . --project my-project --maintainer my-login
