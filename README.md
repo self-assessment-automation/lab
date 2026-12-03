@@ -1,4 +1,4 @@
-# selfassess-lab
+# self-assessment-automation/lab
 
 Research records of an experiment in automating self-certification against
 the OpenChain ISO/IEC 5230 and ISO/IEC 18974 checklists with the
@@ -11,7 +11,7 @@ the sample project live in their own repositories.
 | [selfcert-kit](https://github.com/TakashiNinjouji/selfcert-kit) | Checklist catalogs, evaluator, templates and the reusable workflow |
 | [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) | Privateer plugin that evaluates from Gemara documents |
 | [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example) | Rust sample project that uses the kit, with its records and signed evidence |
-| selfassess-lab | These research records |
+| lab | These research records |
 
 The documents were moved here from selfcert-example on 2026-12-03 with
 their history. In them, "this repository" refers to selfcert-example.
@@ -178,7 +178,7 @@ A recipient could then verify integrity and provenance within the disclosed scop
 
 ## License
 
-Licensed under [Apache-2.0](LICENSE). Copyright 2026 selfassess-lab contributors.
+Licensed under [Apache-2.0](LICENSE). Copyright 2026 self-assessment-automation contributors.
 OpenChain is a trademark of the Linux Foundation. This project is not
 affiliated with or endorsed by the OpenChain Project, the Gemara project
 or the Privateer project.
