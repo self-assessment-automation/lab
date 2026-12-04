@@ -164,7 +164,7 @@ window may be. Then, with Python 3, Git, Go 1.26, an authenticated `gh` and
 export KIT_REF=v0.1.0-alpha.2
 asciinema rec -c 'DEMO_PACE=typed scripts/demo.sh' demo.cast
 python3 scripts/shorten_waits.py demo.cast demo-short.cast
-python3 scripts/render_cast.py demo-short.cast demo.mp4
+python3 scripts/render_cast.py demo-short.cast demo.mp4 --cols 100 --rows 28 --from-first-clear
 ```
 
 [shorten_waits.py](scripts/shorten_waits.py) shortens waits longer than
