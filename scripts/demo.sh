@@ -109,7 +109,7 @@ run "git log -1 --format='main is at %h: %s' origin/main"
 
 step "Verify the latest signed evaluation of main" \
   $'The digests of the eleven stored files match, and the branch only adds records.\nThe signatures are checked with GitHub, which takes a while.'
-run "python3 scripts/verify_evidence.py --latest${SKIP_SIGNATURES:+ --digests-only}"
+run "python3 scripts/verify_evidence.py --latest --kind supply${SKIP_SIGNATURES:+ --digests-only}"
 part "The sample's own results, read from the record whose signatures were just verified."
 run "python3 \$LAB/scripts/show_summary.py"
 

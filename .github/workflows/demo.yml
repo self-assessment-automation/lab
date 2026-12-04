@@ -45,7 +45,9 @@ jobs:
           KIT_REF: ${{ inputs.kit_ref || 'main' }}
           PVTR_MODULE: ${{ inputs.pvtr_module || 'github.com/self-assessment-automation/pvtr-selfassess' }}
           PVTR_REF: ${{ inputs.pvtr_ref || 'v0.1.0-alpha.2' }}
-        run: scripts/demo.sh 2>&1 | tee demo.log
+        run: |
+          set -o pipefail
+          scripts/demo.sh 2>&1 | tee demo.log
       - name: Run the demonstration at the recording pace with more reviews, without pauses
         env:
           GH_TOKEN: ${{ github.token }}

@@ -51,11 +51,13 @@ and the decision stays `NOT_DECLARED`.
 ## 2. Verify the latest signed evaluation
 
 ```bash
-python3 scripts/verify_evidence.py --latest
+python3 scripts/verify_evidence.py --latest --kind supply
 python3 "$LAB/scripts/show_summary.py"
 ```
 
-The evidence branch only adds records, the stored copies of eleven files
+`--kind supply` selects the latest evaluation of a push to main; records
+of scheduled monitoring runs are checked the same way without it. The
+evidence branch only adds records, the stored copies of eleven files
 match the recorded digests, and GitHub artifact attestations sign them for
 this repository, workflow, commit and run. The eleven files include the
 Gemara Policy and the Evaluation Logs that both evaluators used or wrote.
