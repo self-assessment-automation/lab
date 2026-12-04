@@ -31,6 +31,7 @@ export LAB
 cmd=${PVTR_MODULE##*/}   # the plugin's command is named after its repository
 mkdir -p "$WORK/bin"
 export PATH="$WORK/bin:$PATH"
+export GIT_PAGER=cat PAGER=cat   # never wait for a pager
 STEPS=7
 [ -n "$SKIP_PLUGIN" ] && STEPS=6
 n=0
@@ -90,7 +91,7 @@ if typed; then
   printf 'A recorded run of scripts/demo.sh from self-assessment-automation/lab.\n'
   printf 'Every command runs for real. Waiting times may be shortened.\n\n'
   printf '  sample  %s\n  kit     %s at %s\n  plugin  %s at %s\n  date    %s\n\n' \
-    "$EXAMPLE_REPO" "$KIT_REPO" "$KIT_REF" "${PVTR_MODULE#github.com/}" "$PVTR_REF" "$(date -u +%Y-%m-%d)"
+    "$EXAMPLE_REPO" "$KIT_REPO" "$KIT_REF" "${PVTR_MODULE#github.com/}" "$PVTR_REF" "$(date -u +%Y-%m-%d) (UTC)"
   printf '\e[2mThe results are those of the evaluators, not a claim of conformance.\e[0m\n'
   pause 6
 fi
@@ -106,7 +107,7 @@ commit=$(git rev-parse --short=12 origin/main)
 run "git log -1 --format='main is at %h: %s' origin/main"
 
 step "Verify the latest signed evaluation of main" \
-  "The signatures and the digests of the eleven stored files match; the branch only adds records."
+  $'The digests of the eleven stored files match, and the branch only adds records.\nThe signatures are checked with GitHub, which takes a while.'
 run "python3 scripts/verify_evidence.py --latest${SKIP_SIGNATURES:+ --digests-only}"
 
 step "Detect a changed record" \
@@ -148,7 +149,7 @@ if [ -z "$SKIP_PLUGIN" ]; then
   step "Evaluate the same project with the Privateer plugin" \
     "Reading only Gemara documents, the plugin agrees on all 69 items: results, rules, evidence."
   run "GOBIN=\$PWD/../bin go install $PVTR_MODULE/cmd/$cmd@$PVTR_REF"
-  part "The plugin reads the Policy, the review log and the check logs; the kit compares the results."
+  part $'The plugin reads the Policy, the review log and the check logs; the kit compares the results.\nPrivateer prints its summary at ERROR level and counts Needs Review as Warnings.'
   run "$cmd evaluate --root . --out output/pvtr-checklist-evaluation.json"
   run "python3 kit/evaluate/parity.py output/gemara-checklist-evaluation.json \\
     output/pvtr-checklist-evaluation.json"
@@ -164,7 +165,7 @@ run "python3 kit/evaluate/selfcert.py evaluate"
 if typed; then
   clear
   printf '\e[1mDone\e[0m\n\n'
-  printf 'Recorded on %s against %s main at %s.\n' "$(date -u +%Y-%m-%d)" "$EXAMPLE_REPO" "$commit"
+  printf 'Recorded on %s (UTC) against %s main at %s.\n' "$(date -u +%Y-%m-%d)" "$EXAMPLE_REPO" "$commit"
   printf 'Steps: self-assessment-automation/lab DEMO.md\n'
   pause 5
 else
