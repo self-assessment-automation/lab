@@ -2,6 +2,7 @@
 """Render an asciinema recording of the demonstration to an MP4 video.
 
   python3 scripts/render_cast.py demo-short.cast demo.mp4 [--size 1920x1080] [--font-size 30]
+      [--cols 100 --rows 28] [--from-first-clear]
 
 Needs Pillow, ffmpeg and a monospace font (DejaVu Sans Mono by default).
 The terminal emulation covers what scripts/demo.sh and the commands it runs
@@ -9,6 +10,13 @@ print: text, carriage returns and line feeds, automatic wrapping and
 scrolling, clearing the screen or a line, and the colours and weights of
 SGR codes. Other escape sequences are ignored. Each change of the screen
 becomes a frame shown until the next change, at the recorded times.
+
+--cols and --rows render on a screen of that size instead of the recorded
+one. The demonstration's output does not depend on the terminal width, so a
+recording made in a wider terminal wraps as it would have at 100x28.
+--from-first-clear starts the video at the first clearing of the screen,
+leaving out what was printed before the opening card, such as the note on
+the terminal size.
 """
 import argparse
 import json
@@ -138,11 +146,21 @@ def main(argv=None):
     parser.add_argument('--size', default='1920x1080')
     parser.add_argument('--font-size', type=int, default=30)
     parser.add_argument('--fps', type=int, default=30)
+    parser.add_argument('--cols', type=int, help='render at this width instead of the recorded one')
+    parser.add_argument('--rows', type=int, help='render at this height instead of the recorded one')
+    parser.add_argument('--from-first-clear', action='store_true',
+                        help='start at the first clearing of the screen')
     args = parser.parse_args(argv)
     if not shutil.which('ffmpeg'):
         sys.exit('ffmpeg is required')
     width, height = (int(v) for v in args.size.split('x'))
     cols, rows, evs, end = events(args.source)
+    cols, rows = args.cols or cols, args.rows or rows
+    if args.from_first_clear:
+        first = next((i for i, (_, text) in enumerate(evs) if '\x1b[2J' in text), 0)
+        start = evs[first][0]
+        evs = [(t - start, text) for t, text in evs[first:]]
+        end -= start
     font = {False: ImageFont.truetype(FONTS.format(''), args.font_size),
             True: ImageFont.truetype(FONTS.format('-Bold'), args.font_size)}
     cw = font[False].getlength('M')
