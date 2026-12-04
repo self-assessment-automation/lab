@@ -162,11 +162,17 @@ window may be. Then, with Python 3, Git, Go 1.26, an authenticated `gh` and
 
 ```bash
 export KIT_REF=v0.1.0-alpha.2
-asciinema rec --idle-time-limit 2 -c 'DEMO_PACE=typed scripts/demo.sh' demo.cast
+asciinema rec -c 'DEMO_PACE=typed scripts/demo.sh' demo.cast
+python3 scripts/shorten_waits.py demo.cast demo-short.cast
+python3 scripts/render_cast.py demo-short.cast demo.mp4
 ```
 
-`--idle-time-limit` shortens waiting, such as `go install`, to two
-seconds, as the opening card says. Before sharing the recording, check
+[shorten_waits.py](scripts/shorten_waits.py) shortens waits longer than
+ten seconds, such as the signature check, to two seconds, as the opening
+card says, and keeps the pauses for reading each step. Record without
+`--idle-time-limit`, which would shorten those pauses too. [render_cast.py](scripts/render_cast.py)
+renders the recording at 1920x1080 in a dark, high-contrast theme with
+Pillow, ffmpeg and DejaVu Sans Mono. Before sharing the recording, check
 its first line for environment values, and its output for local paths or
 names. Pacing can be changed with `TYPE_DELAY`, `STEP_PAUSE` and
 `AFTER_PAUSE` (seconds).
