@@ -52,12 +52,18 @@ and the decision stays `NOT_DECLARED`.
 
 ```bash
 python3 scripts/verify_evidence.py --latest
+python3 "$LAB/scripts/show_summary.py"
 ```
 
 The evidence branch only adds records, the stored copies of eleven files
 match the recorded digests, and GitHub artifact attestations sign them for
 this repository, workflow, commit and run. The eleven files include the
 Gemara Policy and the Evaluation Logs that both evaluators used or wrote.
+
+[show_summary.py](scripts/show_summary.py) prints the sample's results from
+that verified record: 67 of 69 items `Passed`. The two items left are the
+completeness affirmations, OC-5230-33 and OC-18974-34, which the maintainer
+makes with the declaration; the tools do not declare conformance.
 
 ## 3. Detect a changed record
 
@@ -75,8 +81,12 @@ python3 kit/review.py record OC-5230-01 --answer yes --reviewer my-login \
 python3 kit/evaluate/selfcert.py evaluate        # 1 Passed
 ```
 
-A project starts with every item `Needs Review`. A maintainer review binds
-the answer to the SHA-256 of the evidence it covers.
+A project starts with every item `Needs Review`, which means waiting for a
+maintainer's review, not a failure. A maintainer review binds the answer to
+the SHA-256 of the evidence it covers. With `MORE_REVIEWS=1`, the script
+also records reviews of OC-5230-14 (the procedures file), OC-5230-30 and
+OC-18974-01; step 7 then voids the three that cover POLICY.md and keeps
+OC-5230-14.
 
 ## 5. The Policy (L3) and the review log (L5)
 

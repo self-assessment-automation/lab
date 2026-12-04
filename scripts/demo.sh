@@ -25,6 +25,7 @@ set -euo pipefail
 : "${TYPE_DELAY:=0.035}"   # seconds per typed character
 : "${STEP_PAUSE:=3}"       # seconds to read a step's heading
 : "${AFTER_PAUSE:=2}"      # seconds after each command's output
+: "${MORE_REVIEWS:=}"      # set to 1 to record three more reviews in step 4
 
 LAB=$(cd "$(dirname "$0")/.." && pwd)
 export LAB
@@ -109,6 +110,8 @@ run "git log -1 --format='main is at %h: %s' origin/main"
 step "Verify the latest signed evaluation of main" \
   $'The digests of the eleven stored files match, and the branch only adds records.\nThe signatures are checked with GitHub, which takes a while.'
 run "python3 scripts/verify_evidence.py --latest${SKIP_SIGNATURES:+ --digests-only}"
+part "The sample's own results, read from the record whose signatures were just verified."
+run "python3 \$LAB/scripts/show_summary.py"
 
 step "Detect a changed record" \
   "One stored copy is changed on a local branch. The real evidence branch is not touched."
@@ -127,7 +130,7 @@ git worktree remove --force ../ledger
 git branch -q -D tampered
 
 step "Start a new project with the kit" \
-  "A new project starts at 0 Passed. One maintainer review makes one item Passed."
+  $'A new project starts at 0 Passed. One maintainer review makes one item Passed.\nNeeds Review means waiting for a maintainer\'s review, not a failure.'
 cd "$WORK"
 mkdir my-project
 run "cd my-project"
@@ -138,6 +141,14 @@ part "A maintainer review binds the answer to the SHA-256 of the file it covers.
 run "python3 kit/review.py record OC-5230-01 --answer yes --reviewer my-login \\
     --rationale 'Adopted POLICY.md version 1.0'"
 run "python3 kit/evaluate/selfcert.py evaluate"
+if [ -n "$MORE_REVIEWS" ]; then
+  part "Each further review moves one more item to Passed; the procedures file is reviewed too."
+  run "for id in OC-5230-14 OC-5230-30 OC-18974-01; do
+    python3 kit/review.py record \$id --answer yes --reviewer my-login \\
+      --rationale 'Reviewed for the demonstration' > /dev/null
+  done"
+  run "python3 kit/evaluate/selfcert.py evaluate"
+fi
 
 step "The Policy (L3) and the review log (L5) as Gemara documents" \
   "The checklist entry names its plan in the Policy and the maintainer's review log entry."
@@ -157,8 +168,12 @@ if [ -z "$SKIP_PLUGIN" ]; then
   run "python3 \$LAB/scripts/show_trace.py OC-5230-01 output/pvtr-checklist-evaluation.json"
 fi
 
-step "Change the reviewed policy" \
-  "Editing reviewed evidence returns the item to Needs Review until it is reviewed again."
+if [ -n "$MORE_REVIEWS" ]; then
+  changed=$'Editing POLICY.md voids the three reviews that cover it, until they are reviewed again.\nThe review of the procedures file, OC-5230-14, still counts.'
+else
+  changed="Editing reviewed evidence returns the item to Needs Review until it is reviewed again."
+fi
+step "Change the reviewed policy" "$changed"
 run "echo edit >> POLICY.md"
 run "python3 kit/evaluate/selfcert.py evaluate"
 
